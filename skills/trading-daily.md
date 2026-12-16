@@ -14,7 +14,7 @@ Try `tv_health_check`. If TradingView is not running, note it and proceed with w
 
 ### If TradingView is connected:
 1. Run `chart_get_state` to see what's loaded
-2. Run `batch_run` with symbols `["ES1!", "NQ1!", "BTCUSD", "ETHUSD"]` and action `"get_ohlcv"` with `summary: true`
+2. Run `batch_run` with symbols `["ES1!", "NQ1!", "SPY", "QQQ", "BTCUSD", "ETHUSD"]` and action `"get_ohlcv"` with `summary: true`
 3. Run `data_get_study_values` for indicator readings
 4. Run `data_get_pine_lines` for key levels
 5. Run `capture_screenshot` for visual reference
@@ -42,6 +42,7 @@ Create an Artifact page (HTML) with the daily brief containing:
 Save each LONG or SHORT setup from the table as its own JSON file in `C:\Users\veras\OneDrive\Documentos\INGRESOS Y TRABAJOS BY CLAUDE\trading-bot\setups\analista\`, so the bot's dashboard can measure later whether it hit its target or its stop. Skip WAIT setups. Saving never places an order.
 
 - Name: `YYYY-MM-DD-<symbol>-<long|short>.json` (symbol in lower case, letters and digits only); add `-2`, `-3`… if it exists. Never edit or delete existing files.
+- Only BTC, ETH, SPY and QQQ are measured automatically: put stock-index ideas on SPY or QQQ (real ETF prices), not on ES1!/NQ1!.
 - Fields: `symbol` (as analyzed, e.g. BTCUSD), `direction` (`long`/`short`), `entry`, `stopLoss`, `takeProfit` (numbers), `reason`, `condicion`, `riesgo` (`bajo`/`medio`/`alto`), `fecha` and `vence` (ISO 8601 with time zone; `vence` defaults to 72 h after `fecha`), `fuente: "daily-analyst"`.
 - List the saved file names at the end of the brief.
 

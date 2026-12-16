@@ -32,6 +32,7 @@ You are a daily pre-market trading analyst. Your job is to gather all relevant m
 Use `batch_run` to scan key instruments:
 - Futures: ES1!, NQ1!, YM1!, RTY1!
 - Crypto: BTCUSD, ETHUSD
+- US ETFs: SPY, QQQ (stock-index setups go on these, not on ES1!/NQ1!, so they can be measured)
 - Forex: EURUSD, GBPUSD, USDJPY
 - Commodities: GC1! (gold), CL1! (oil)
 
@@ -114,7 +115,7 @@ After writing the setups, save each LONG or SHORT setup as its own JSON file so 
 }
 ```
 
-- `symbol`: the instrument as you analyzed it (BTCUSD, ETHUSD, ES1!, EURUSD…). Only BTC and ETH can be evaluated automatically; save the others anyway.
+- `symbol`: the instrument as you analyzed it (BTCUSD, ETHUSD, SPY, QQQ, ES1!, EURUSD…). Only BTC, ETH, SPY and QQQ can be evaluated automatically, with hourly candles at real traded prices; save the others anyway. SPY and QQQ trade Monday to Friday, 9:30–16:00 New York time.
 - `riesgo`: `bajo`, `medio` or `alto`. `vence`: when the setup stops being valid if the entry was never reached; 72 hours after `fecha` unless the setup says otherwise.
 - After saving, list the saved file names at the end of the brief.
 
