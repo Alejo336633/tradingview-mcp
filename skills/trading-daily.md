@@ -38,6 +38,13 @@ Create an Artifact page (HTML) with the daily brief containing:
 6. **Monthly Target** — 3-5% realistic monthly goal with math
 7. **Risk Rules** — The 6 non-negotiable rules
 
+## Step 3b: Save the Setups (required)
+Save each LONG or SHORT setup from the table as its own JSON file in `C:\Users\veras\OneDrive\Documentos\INGRESOS Y TRABAJOS BY CLAUDE\trading-bot\setups\analista\`, so the bot's dashboard can measure later whether it hit its target or its stop. Skip WAIT setups. Saving never places an order.
+
+- Name: `YYYY-MM-DD-<symbol>-<long|short>.json` (symbol in lower case, letters and digits only); add `-2`, `-3`… if it exists. Never edit or delete existing files.
+- Fields: `symbol` (as analyzed, e.g. BTCUSD), `direction` (`long`/`short`), `entry`, `stopLoss`, `takeProfit` (numbers), `reason`, `condicion`, `riesgo` (`bajo`/`medio`/`alto`), `fecha` and `vence` (ISO 8601 with time zone; `vence` defaults to 72 h after `fecha`), `fuente: "daily-analyst"`.
+- List the saved file names at the end of the brief.
+
 ## Step 4: Recommendations
 
 End with specific action items:

@@ -91,6 +91,33 @@ For each setup:
 - **Condition**: what must happen before entering
 - **Size Guide**: % of account to risk
 
+### 3b. Save Every Setup (required)
+After writing the setups, save each LONG or SHORT setup as its own JSON file so the trading bot's dashboard can later measure whether it reached its target or its stop. Do not save WAIT setups. Saving a file never places an order.
+
+- Folder: `C:\Users\veras\OneDrive\Documentos\INGRESOS Y TRABAJOS BY CLAUDE\trading-bot\setups\analista\` (create it if missing)
+- File name: `YYYY-MM-DD-<symbol>-<long|short>.json`, with the symbol in lower case and only letters and digits (e.g. `2026-12-17-btcusd-long.json`). If that name exists, add `-2`, `-3`… Never edit or delete an existing file.
+- Content (numbers as numbers, dates in ISO 8601 with time zone, taken from a clock):
+
+```json
+{
+  "symbol": "BTCUSD",
+  "direction": "long",
+  "entry": 86500,
+  "stopLoss": 84800,
+  "takeProfit": 89900,
+  "reason": "Rebote en soporte diario con RSI saliendo de sobreventa",
+  "condicion": "Cierre de vela de 1h por encima de 86,000",
+  "riesgo": "medio",
+  "fecha": "2026-12-17T08:30:00-05:00",
+  "vence": "2026-12-20T08:30:00-05:00",
+  "fuente": "daily-analyst"
+}
+```
+
+- `symbol`: the instrument as you analyzed it (BTCUSD, ETHUSD, ES1!, EURUSD…). Only BTC and ETH can be evaluated automatically; save the others anyway.
+- `riesgo`: `bajo`, `medio` or `alto`. `vence`: when the setup stops being valid if the entry was never reached; 72 hours after `fecha` unless the setup says otherwise.
+- After saving, list the saved file names at the end of the brief.
+
 ### 4. Capital Allocation
 Based on user's account size:
 - How many setups to take today
